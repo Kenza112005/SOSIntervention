@@ -63,6 +63,21 @@ public class DetailActivity extends AppCompatActivity {
                 lancer(intent, "Aucune application de cartographie disponible");
             }
         });
+        // bouton Devis: email 7adher (destinataire, objet, message)
+        Button btnDevis = findViewById(R.id.btn_devis);
+        btnDevis.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + email));
+                intent.putExtra(Intent.EXTRA_SUBJECT, "Demande de devis - " + specialite);
+                // el message lazem youfa b el esm w la9ab (signature)
+                String message = "Bonjour " + nom + ",\n\n"
+                        + "Je souhaite un devis pour une intervention (" + specialite + ").\n\n"
+                        + "Cordialement,\n"
+                        + "Kenza Zouabi";
+                intent.putExtra(Intent.EXTRA_TEXT, message);
+                lancer(intent, "Aucune application de messagerie disponible");
+            }
+        });
     }
     // 9bal startActivity() nthabtou li fama application tnajem ta3mel el 7aja
     private void lancer(Intent intent, String messageErreur) {
