@@ -53,6 +53,16 @@ public class DetailActivity extends AppCompatActivity {
                 lancer(intent, "Aucune application pour appeler");
             }
         });
+        // bouton Localiser: n7ellou el carte 3al les coordonnees GPS
+        Button btnLocaliser = findViewById(R.id.btn_localiser);
+        btnLocaliser.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String coord = latitude + "," + longitude;
+                Uri uri = Uri.parse("geo:" + coord + "?q=" + coord);
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+                lancer(intent, "Aucune application de cartographie disponible");
+            }
+        });
     }
     // 9bal startActivity() nthabtou li fama application tnajem ta3mel el 7aja
     private void lancer(Intent intent, String messageErreur) {
