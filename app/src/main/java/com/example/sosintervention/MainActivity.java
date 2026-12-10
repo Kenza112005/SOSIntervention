@@ -1,6 +1,9 @@
 package com.example.sosintervention;
 
 import android.os.Bundle;
+import android.content.Intent;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.CompoundButton;
 import android.widget.Switch;
 import android.widget.ListView;
@@ -39,6 +42,28 @@ public class MainActivity extends AppCompatActivity {
                         filtrer(isChecked);
                     }
                 });
+        // ki nenzlou 3la star, n7ellou DetailActivity (Intent explicite)
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Expert expert = adapter.getItem(position);
+                Intent intent = new Intent(MainActivity.this, DetailActivity.class);
+
+                // nab3thou el m3loumet el kol, les cles tebda b KZ_
+                intent.putExtra("KZ_EXPERT_NOM", expert.getNom());
+                intent.putExtra("KZ_EXPERT_SPECIALITE", expert.getSpecialite());
+                intent.putExtra("KZ_EXPERT_TARIF", expert.getTarifHoraire());
+                intent.putExtra("KZ_EXPERT_TELEPHONE", expert.getTelephone());
+                intent.putExtra("KZ_EXPERT_EMAIL", expert.getEmail());
+                intent.putExtra("KZ_EXPERT_LATITUDE", expert.getLatitude());
+                intent.putExtra("KZ_EXPERT_LONGITUDE", expert.getLongitude());
+                intent.putExtra("KZ_EXPERT_DISPONIBLE", expert.isEstDisponible());
+                intent.putExtra("KZ_EXPERT_ICONE", expert.getIconeResId());
+                intent.putExtra("KZ_EXPERT_POSITION", position + 1); // 5ater position tebda men 0
+                intent.putExtra("KZ_EXPERT_TOTAL", adapter.getCount());
+
+                startActivity(intent);
+            }
+        });
     }
     // nbadlou el contenu mta3 nafs el adapter, ma nasn3ouch wa7ed jdid
     private void filtrer(boolean seulementDisponibles) {
