@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">SOSIntervention</string>
+    <!-- esm l'application -->
+    <string name="app_name">SOS Intervention</string>
+    <!-- les textes eli yodhhrou fel ecran -->
+    <string name="filtre_disponibles">Afficher uniquement les disponibles</string>
+    <string name="appeler">Appeler</string>
+    <string name="localiser">Localiser</string>
+    <string name="demander_devis">Demander un devis</string>
 </resources>
