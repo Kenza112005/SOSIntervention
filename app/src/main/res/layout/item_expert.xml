@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- chkel star wa7ed fel liste -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="12dp">
+
+    <!-- icone mta3 specialite -->
+    <ImageView
+        android:id="@+id/img_icone"
+        android:layout_width="48dp"
+        android:layout_height="48dp" />
+
+    <!-- el esm w specialite, wa7da ta7t lo5ra -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txt_nom"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#000000"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txt_specialite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#555555" />
+    </LinearLayout>
+
+    <!-- el soum mta3 se3a -->
+    <TextView
+        android:id="@+id/txt_tarif"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#000000"
+        android:layout_marginEnd="12dp" />
+
+    <!-- el pastille khadhra wala 7amra -->
+    <View
+        android:id="@+id/pastille"
+        android:layout_width="14dp"
+        android:layout_height="14dp" />
+</LinearLayout>
