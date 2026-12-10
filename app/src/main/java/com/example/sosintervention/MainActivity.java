@@ -1,6 +1,8 @@
 package com.example.sosintervention;
 
 import android.os.Bundle;
+import android.widget.CompoundButton;
+import android.widget.Switch;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,6 +31,24 @@ public class MainActivity extends AppCompatActivity {
         ListView listView = findViewById(R.id.liste_experts);
         adapter = new ExpertAdapter(this, expertsAffiches);
         listView.setAdapter(adapter);
+        // ki el user yenzel 3al Switch, nfiltriw el liste
+        Switch switchDispo = findViewById(R.id.switch_dispo);
+        switchDispo.setOnCheckedChangeListener(
+                new CompoundButton.OnCheckedChangeListener() {
+                    public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                        filtrer(isChecked);
+                    }
+                });
+    }
+    // nbadlou el contenu mta3 nafs el adapter, ma nasn3ouch wa7ed jdid
+    private void filtrer(boolean seulementDisponibles) {
+        adapter.clear(); // nfarghou el liste eli todhhor
+        for (Expert expert : tousLesExperts) {
+            if (!seulementDisponibles || expert.isEstDisponible()) {
+                adapter.add(expert);
+            }
+        }
+        adapter.notifyDataSetChanged(); // n9oulou lel ListView t3awed tersem
     }
 
     // 12 experts, fihom disponibles w mouch disponibles
